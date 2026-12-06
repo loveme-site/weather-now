@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Weather Now - موقع لمعرفة حالة الطقس والتوقعات الجوية">
+  <title>Weather Now | حالة الطقس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-clear">
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weather Now الصفحة الرئيسية">
+        <span class="brand-icon">☀</span>
+        <span>WEATHER<span class="brand-light">NOW</span></span>
+      </a>
+      <div class="header-note">طقسك اليوم، في مكان واحد</div>
+      <button id="unitToggle" class="unit-toggle" type="button" aria-label="تغيير وحدة الحرارة">°C <span>／ °F</span></button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">حالة الطقس حول العالم</p>
+        <h1>اعرف الجو قبل ما تبدأ يومك.</h1>
+        <p class="intro-text">ابحث عن مدينتك واكتشف الطقس الحالي والتوقعات القادمة.</p>
+      </section>
+
+      <form id="searchForm" class="search-form">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="cityInput" type="search" placeholder="اكتب اسم المدينة، مثال: Cairo" autocomplete="off" aria-label="اسم المدينة">
+        <button type="submit" id="searchButton">ابحث</button>
+        <button type="button" id="locationButton" class="location-button" title="استخدم موقعي" aria-label="استخدم موقعي">◎</button>
+      </form>
+      <p id="statusMessage" class="status-message" role="status">جاري تحميل حالة الطقس...</p>
+
+      <section class="weather-layout" aria-label="بيانات الطقس">
+        <article class="current-card">
+          <div class="current-top">
+            <div>
+              <p class="card-label">الطقس الآن</p>
+              <h2 id="cityName">القاهرة</h2>
+              <p id="dateText" class="date-text">--</p>
+            </div>
+            <div id="weatherIcon" class="weather-icon" aria-hidden="true">☀️</div>
+          </div>
+          <div class="temperature-row">
+            <div class="temperature"><span id="temperature">--</span><sup id="degree">°</sup></div>
+            <div>
+              <p id="condition" class="condition">جاري تحميل البيانات</p>
+              <p class="feels-like">المحسوسة <strong id="feelsLike">--°</strong></p>
+            </div>
+          </div>
+          <div class="sun-line">
+            <span>🌅 الشروق <strong id="sunrise">--:--</strong></span>
+            <span>🌇 الغروب <strong id="sunset">--:--</strong></span>
+          </div>
+        </article>
+
+        <article class="details-card">
+          <div class="section-heading">
+            <div>
+              <p class="card-label">تفاصيل الطقس</p>
+              <h2>مؤشرات اليوم</h2>
+            </div>
+            <span class="mini-cloud">◌</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric"><span class="metric-icon">💧</span><div><small>الرطوبة</small><strong id="humidity">--%</strong></div></div>
+            <div class="metric"><span class="metric-icon">💨</span><div><small>سرعة الرياح</small><strong id="wind">-- كم/س</strong></div></div>
+            <div class="metric"><span class="metric-icon">🌡️</span><div><small>الضغط الجوي</small><strong id="pressure">-- hPa</strong></div></div>
+            <div class="metric"><span class="metric-icon">☀️</span><div><small>مؤشر UV</small><strong id="uv">--</strong></div></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="forecast-section">
+        <div class="section-heading forecast-heading">
+          <div><p class="card-label">الأيام القادمة</p><h2>توقعات 7 أيام</h2></div>
+          <span class="forecast-caption">توقعات من مصدر الطقس المباشر</span>
+        </div>
+        <div id="forecastList" class="forecast-list">
+          <div class="forecast-loading">يتم تحميل التوقعات...</div>
+        </div>
+      </section>
+      <p class="data-credit">البيانات الجوية مقدمة بواسطة <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>
+    </main>
+
+    <footer><span>WEATHER NOW</span><span>مشروع تعليمي باستخدام HTML وCSS وJavaScript</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
